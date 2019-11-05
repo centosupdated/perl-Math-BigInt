@@ -6,11 +6,14 @@ Epoch:          1
 %global cpan_version 1.999811
 # Keep 4-digit version to compete with perl.spec
 Version:        %(echo %{cpan_version} | sed 's/\(\.....\)/\1./')
-Release:        5%{?dist}
+Release:        7%{?dist}
 Summary:        Arbitrary-size integer and float mathematics
 License:        GPL+ or Artistic
 URL:            http://search.cpan.org/dist/Math-BigInt/
 Source0:        http://www.cpan.org/authors/id/P/PJ/PJACKLAM/Math-BigInt-%{cpan_version}.tar.gz
+# Document Math::BigInt::CalcEmu requires Math::BigInt, bug #1689914,
+# CPAN RT#85015, fixes in 1.999815 upstream by removing the module
+Patch0:         Math-BigInt-1.999811-Document-Math-BigInt-CalcEmu-requires-Math-BigInt.patch
 BuildArch:      noarch
 BuildRequires:  make
 BuildRequires:  perl-interpreter
@@ -57,6 +60,7 @@ This provides Perl modules for arbitrary-size integer and float mathematics.
 
 %prep
 %setup -q -n Math-BigInt-%{cpan_version}
+%patch0 -p1
 
 %build
 perl Makefile.PL INSTALLDIRS=vendor NO_PACKLIST=1
@@ -77,6 +81,12 @@ make test
 %{_mandir}/man3/*
 
 %changelog
+* Tue Apr 02 2019 Jitka Plesnikova <jplesnik@redhat.com> - 1:1.9998.11-7
+- Enable gating 
+
+* Mon Mar 18 2019 Petr Pisar <ppisar@redhat.com> - 1:1.9998.11-6
+- Document Math::BigInt::CalcEmu requires Math::BigInt (bug #1689914)
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1:1.9998.11-5
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
